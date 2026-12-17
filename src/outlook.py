@@ -109,7 +109,7 @@ async def _fetch_events(client: GraphServiceClient, user_id: str, start: str, en
                 ResponseType.Organizer,
             }:
                 continue
-            if event.show_as == FreeBusyStatus.Free:
+            if event.show_as in {FreeBusyStatus.Free, FreeBusyStatus.Tentative}:
                 continue
             events.append(
                 {
